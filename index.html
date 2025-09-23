@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juliana Bastos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #fff5f7;
+            color: #555;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding {
+            padding: 100px 0;
+        }
+        
+        /* Header e navegação */
+        header {
+            background: rgba(255, 245, 247, 0.95);
+            color: #d63384;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(214, 51, 132, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #d63384, #e83e8c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 30px;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: #d63384;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+        
+        .nav-links a.active {
+            background-color: rgba(214, 51, 132, 0.1);
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Seção Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 240, 245, 0.9) 0%, rgba(255, 228, 230, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #d63384;
+            margin-top: 0;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 0%, rgba(255, 245, 247, 0.7) 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero-content h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(135deg, #d63384, #e83e8c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-content p {
+            font-size: 22px;
+            margin-bottom: 30px;
+            color: #777;
+        }
+        
+        .age-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #d63384, #e83e8c);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 18px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d63384, #e83e8c);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(214, 51, 132, 0.4);
+        }
+        
+        /* Seção Sobre */
+        .sobre {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            color: #d63384;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #d63384, #e83e8c);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .sobre-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .sobre-text {
+            flex: 1;
+        }
+        
+        .sobre-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #d63384;
+        }
+        
+        .sobre-text p {
+            margin-bottom: 20px;
+            font-size: 16px;
+            color: #777;
+        }
+        
+        .birthday-info {
+            background: linear-gradient(135deg, #fff0f5, #ffe4e6);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border-left: 5px solid #d63384;
+        }
+        
+        .birthday-info h4 {
+            color: #d63384;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .personal-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .detail-card {
+            background: linear-gradient(135deg, #fff0f5, #ffe4e6);
+            padding: 25px;
+            border-radius: 15px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .detail-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .detail-card i {
+            font-size: 40px;
+            color: #d63384;
+            margin-bottom: 15px;
+        }
+        
+        .detail-card h4 {
+            color: #d63384;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        /* Seção Gostos */
+        .gostos {
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
+        }
+        
+        .gostos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .gosto-item {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(214, 51, 132, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .gosto-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #d63384, #e83e8c);
+        }
+        
+        .gosto-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(214, 51, 132, 0.2);
+        }
+        
+        .gosto-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .gosto-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gosto-item:hover .gosto-img img {
+            transform: scale(1.1);
+        }
+        
+        .gosto-info {
+            padding: 25px;
+        }
+        
+        .gosto-info h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #d63384;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .gosto-info p {
+            color: #777;
+            font-size: 15px;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #d63384 0%, #e83e8c 100%);
+            color: white;
+            padding: 70px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            margin-bottom: 40px;
+        }
+        
+        .footer-content h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-content p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* Botão de voltar ao topo */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #d63384, #e83e8c);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .sobre-content {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(255, 245, 247, 0.98);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: all 0.5s ease;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero-content h1 {
+                font-size: 42px;
+            }
+            
+            .gostos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            
+            .hero-content p {
+                font-size: 18px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Botão de voltar ao topo -->
+    <div class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Juliana Bastos</div>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#inicio" class="active">Início</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#gostos">Gostos</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Hero -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="age-badge">16 anos • 1º ano do Ensino Médio</div>
+            <h1>Juliana Bastos</h1>
+            <p>Adolescente cheia de energia, sonhos e paixão por inglês!</p>
+            <a href="#gostos" class="btn">Conheça meus gostos</a>
+        </div>
+    </section>
+
+    <!-- Seção Sobre -->
+    <section id="sobre" class="sobre section-padding">
+        <div class="container">
+            <h2 class="section-title">Sobre Mim</h2>
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <h3>Oi, eu sou a Juliana!</h3>
+                    <p>Tenho 16 anos e estou no 1º ano do ensino médio. Estou descobrindo muitas coisas novas nessa fase da minha vida e adoro aprender!</p>
+                    <p>Minha maior paixão é o inglês. Adoro estudar o idioma, ouvir músicas em inglês e praticar sempre que posso. É incrível como um idioma pode abrir portas para conhecer culturas diferentes.</p>
+                    <p>Fora da escola, gosto de passar tempo com meus amigos, explorar novos hobbies e aproveitar cada momento!</p>
+                    
+                    <div class="birthday-info">
+                        <h4><i class="fas fa-birthday-cake"></i> Meu Aniversário</h4>
+                        <p>Comemoro meu aniversário no dia <strong>27 de abril</strong>. É uma data especial cheia de alegria e comemoração com familiares e amigos!</p>
+                    </div>
+                </div>
+                <div class="personal-details">
+                    <div class="detail-card">
+                        <i class="fas fa-heart"></i>
+                        <h4>Minha Personalidade</h4>
+                        <p>Sou uma pessoa alegre, curiosa e dedicada. Adoro aprender coisas novas e me desafiar!</p>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h4>Minha Vida Escolar</h4>
+                        <p>Estou no 1º ano do ensino médio e minha matéria favorita é inglês!</p>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-language"></i>
+                        <h4>Meu Sonho</h4>
+                        <p>Quero me tornar fluente em inglês e quem sabe um dia morar em outro país!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Gostos -->
+    <section id="gostos" class="gostos section-padding">
+        <div class="container">
+            <h2 class="section-title">Meus Gostos</h2>
+            <div class="gostos-grid">
+                <!-- Inglês -->
+                <div class="gosto-item">
+                    <div class="gosto-img">
+                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Inglês">
+                    </div>
+                    <div class="gosto-info">
+                        <h3><i class="fas fa-language"></i> Inglês</h3>
+                        <p>O inglês é minha grande paixão! Adoro estudar o idioma, aprender novas palavras e expressões. Ouvir músicas em inglês é uma das minhas atividades favoritas - além de me divertir, ainda pratico o listening!</p>
+                    </div>
+                </div>
+                
+                <!-- Músicas -->
+                <div class="gosto-item">
+                    <div class="gosto-img">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Músicas">
+                    </div>
+                    <div class="gosto-info">
+                        <h3><i class="fas fa-music"></i> Músicas</h3>
+                        <p>A música é minha companheira constante! Principalmente músicas em inglês, que me ajudam a praticar o idioma enquanto me divirto. Gosto de vários estilos, mas pop e indie são meus favoritos.</p>
+                    </div>
+                </div>
+                
+                <!-- Jogos -->
+                <div class="gosto-item">
+                    <div class="gosto-img">
+                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jogos">
+                    </div>
+                    <div class="gosto-info">
+                        <h3><i class="fas fa-gamepad"></i> Jogos</h3>
+                        <p>Adoro jogar videogames para relaxar e me divertir. Muitos jogos são em inglês, o que é ótimo para praticar! Gosto especialmente de jogos de aventura e quebra-cabeças.</p>
+                    </div>
+                </div>
+                
+                <!-- Viajar -->
+                <div class="gosto-item">
+                    <div class="gosto-img">
+                        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Viajar">
+                    </div>
+                    <div class="gosto-info">
+                        <h3><i class="fas fa-plane"></i> Viajar</h3>
+                        <p>Sonho em viajar para países de língua inglesa para praticar meu inglês e conhecer novas culturas. Imaginar que um dia vou conseguir me comunicar perfeitamente em inglês durante minhas viagens me motiva muito!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <h3>Juliana Bastos</h3>
+                <p>Uma adolescente do 1º ano do ensino médio, cheia de sonhos e com uma paixão especial pelo inglês!</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Juliana Bastos. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+        
+        // Suavizar rolagem ao clicar nos links do menu
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Adicionar classe ativa ao item do menu conforme a rolagem
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const backToTop = document.querySelector('.back-to-top');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Mostrar/ocultar botão de voltar ao topo
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('active');
+            } else {
+                backToTop.classList.remove('active');
+            }
+        });
+        
+        // Botão de voltar ao topo
+        document.querySelector('.back-to-top').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
