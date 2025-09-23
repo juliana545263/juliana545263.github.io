@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git e GitHub - Guia Elegante</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff5f5 0%, #fce4ec 100%);
+            color: #5a3e36;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4c1 100%);
+            color: #8a1c7c;
+            padding: 40px 0;
+            text-align: center;
+            border-bottom: 5px solid #d4af37;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.7);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #8a1c7c;
+        }
+        
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .card {
+            background: linear-gradient(135deg, #ffffff 0%, #fce4ec 100%);
+            border-radius: 10px;
+            box-shadow: 0 6px 16px rgba(138, 28, 124, 0.1);
+            padding: 25px;
+            transition: transform 0.3s ease;
+            border-left: 4px solid #d4af37;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #8a1c7c);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(138, 28, 124, 0.15);
+        }
+        
+        .card h2 {
+            color: #8a1c7c;
+            border-bottom: 2px solid #f4e4c1;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .card h2 i {
+            margin-right: 10px;
+            color: #d4af37;
+        }
+        
+        .card p, .card ul, .card ol {
+            margin-bottom: 15px;
+        }
+        
+        .card ul, .card ol {
+            padding-left: 20px;
+        }
+        
+        .card li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        
+        .card li::before {
+            content: "•";
+            color: #d4af37;
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+        
+        .command-list {
+            background: linear-gradient(135deg, #8a1c7c 0%, #c2185b 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            box-shadow: 0 4px 8px rgba(138, 28, 124, 0.2);
+        }
+        
+        .command-list code {
+            display: block;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+            border-left: 3px solid #d4af37;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #8a1c7c 0%, #c2185b 100%);
+            color: #f4e4c1;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 5px solid #d4af37;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            font-size: 1.1rem;
+        }
+        
+        .highlight {
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .decoration {
+            position: absolute;
+            opacity: 0.03;
+            font-size: 6rem;
+            z-index: 0;
+            color: #8a1c7c;
+        }
+        
+        .decoration-1 {
+            top: -20px;
+            right: -10px;
+            transform: rotate(25deg);
+        }
+        
+        .decoration-2 {
+            bottom: -30px;
+            left: -10px;
+            transform: rotate(-15deg);
+        }
+        
+        .gold-border {
+            border: 1px solid #d4af37;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            background: rgba(212, 175, 55, 0.05);
+        }
+        
+        .pink-accent {
+            color: #8a1c7c;
+        }
+        
+        .gold-accent {
+            color: #d4af37;
+        }
+        
+        .quote {
+            font-style: italic;
+            border-left: 3px solid #d4af37;
+            padding-left: 15px;
+            margin: 15px 0;
+            color: #8a1c7c;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37 0%, #f4e4c1 100%);
+            color: #8a1c7c;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+            box-shadow: 0 4px 8px rgba(138, 28, 124, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(138, 28, 124, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fab fa-git-alt"></i> <i class="fab fa-github"></i>
+            </div>
+            <h1>Git e GitHub - Guia Elegante</h1>
+            <p>Um mergulho sofisticado no mundo do versionamento de código</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="gold-border">
+            <h2 class="pink-accent"><i class="fas fa-star gold-accent"></i> Introdução</h2>
+            <p>Git e GitHub são ferramentas essenciais para desenvolvedores modernos. Esta página oferece um guia completo com visual elegante para dominar esses recursos.</p>
+        </div>
+        
+        <div class="content">
+            <div class="card">
+                <div class="decoration decoration-1">
+                    <i class="fab fa-git-alt"></i>
+                </div>
+                <h2><i class="fas fa-code-branch"></i> O que é o Git</h2>
+                <p>Git é um sistema de controle de versão distribuído, criado por Linus Torvalds em 2005. Ele permite que desenvolvedores acompanhem mudanças no código-fonte durante o desenvolvimento de software.</p>
+                <p>Com o Git, é possível:</p>
+                <ul>
+                    <li>Controlar versões do seu código</li>
+                    <li>Trabalhar em equipe de forma eficiente</li>
+                    <li>Reverter alterações quando necessário</li>
+                    <li>Manter um histórico completo de todas as modificações</li>
+                </ul>
+                <p class="quote">"O Git revolucionou a forma como gerenciamos código." - Linus Torvalds</p>
+            </div>
+            
+            <div class="card">
+                <div class="decoration decoration-2">
+                    <i class="fab fa-github"></i>
+                </div>
+                <h2><i class="fas fa-cloud"></i> O que é o GitHub</h2>
+                <p>GitHub é uma plataforma de hospedagem de código-fonte baseada em Git. Ele fornece um serviço de nuvem para armazenamento de repositórios e adiciona funcionalidades próprias como:</p>
+                <ul>
+                    <li>Interface web amigável</li>
+                    <li>Ferramentas de colaboração (issues, pull requests)</li>
+                    <li>GitHub Pages para hospedagem de sites</li>
+                    <li>Integração com diversas ferramentas de desenvolvimento</li>
+                </ul>
+                <p>Em resumo, se Git é o coração do versionamento, GitHub é a rede social dos desenvolvedores.</p>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-compare"></i> Diferenças entre Git e GitHub</h2>
+                <ul>
+                    <li><span class="highlight">Git</span> é um software de controle de versão, enquanto <span class="highlight">GitHub</span> é um serviço de hospedagem.</li>
+                    <li><span class="highlight">Git</span> é instalado localmente na sua máquina, <span class="highlight">GitHub</span> é uma plataforma online.</li>
+                    <li><span class="highlight">Git</span> é open source e gratuito, <span class="highlight">GitHub</span> oferece planos gratuitos e pagos.</li>
+                    <li><span class="highlight">Git</span> não tem features de rede social, <span class="highlight">GitHub</span> sim.</li>
+                    <li>Você pode usar <span class="highlight">Git</span> sem <span class="highlight">GitHub</span>, mas não o contrário.</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-terminal"></i> Principais comandos Linux para Git Bash</h2>
+                <div class="command-list">
+                    <code>ls - Listar arquivos e diretórios</code>
+                    <code>cd - Navegar entre diretórios</code>
+                    <code>pwd - Mostrar diretório atual</code>
+                    <code>mkdir - Criar diretório</code>
+                    <code>rm - Remover arquivos</code>
+                    <code>rm -rf - Remover diretório e conteúdo</code>
+                    <code>cp - Copiar arquivos</code>
+                    <code>mv - Mover ou renomear arquivos</code>
+                    <code>cat - Exibir conteúdo de arquivos</code>
+                    <code>touch - Criar arquivo vazio</code>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-plus-circle"></i> Criar repositório no GitHub</h2>
+                <ol>
+                    <li>Faça login na sua conta GitHub</li>
+                    <li>Clique no botão "+" no canto superior direito</li>
+                    <li>Selecione "New repository"</li>
+                    <li>Digite um nome para o repositório</li>
+                    <li>Adicione uma descrição (opcional)</li>
+                    <li>Escolha entre público ou privado</li>
+                    <li>Decida se inicializa com README (recomendado)</li>
+                    <li>Clique em "Create repository"</li>
+                </ol>
+                <a href="#" class="btn">Ver exemplo</a>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-link"></i> Ligar projeto existente</h2>
+                <p>Para conectar um projeto local a um repositório remoto no GitHub:</p>
+                <div class="command-list">
+                    <code>git init</code>
+                    <code>git add .</code>
+                    <code>git commit -m "primeiro commit"</code>
+                    <code>git branch -M main</code>
+                    <code>git remote add origin https://github.com/usuario/repositorio.git</code>
+                    <code>git push -u origin main</code>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-code-commit"></i> Gerar uma versão com Git</h2>
+                <p>O processo de versionamento no Git segue três etapas principais:</p>
+                <div class="command-list">
+                    <code>git add .  # Adiciona todas as alterações à staging area</code>
+                    <code>git commit -m "mensagem descritiva"  # Cria uma versão com as alterações</code>
+                </div>
+                <p>Você pode verificar o status das suas alterações com <code>git status</code> e ver o histórico de versões com <code>git log</code>.</p>
+            </div>
+            
+            <div class="card">
+                <h2><i class="fas fa-cloud-upload-alt"></i> Enviar para o GitHub</h2>
+                <p>Após commitar suas alterações, envie para o repositório remoto:</p>
+                <div class="command-list">
+                    <code>git push origin main  # Envia commits para o branch main</code>
+                    <code>git push origin feature-branch  # Envia para um branch específico</code>
+                </div>
+                <p>Para atualizar seu repositório local com alterações do remote:</p>
+                <div class="command-list">
+                    <code>git pull origin main  # Busca e integra alterações</code>
+                </div>
+            </div>
+        </div>
+        
+        <div class="gold-border">
+            <h2 class="pink-accent"><i class="fas fa-lightbulb gold-accent"></i> Dicas Profissionais</h2>
+            <p>• Sempre faça commits atômicos (uma mudança por commit)</p>
+            <p>• Escreva mensagens de commit claras e descritivas</p>
+            <p>• Use branches para desenvolver novas funcionalidades</p>
+            <p>• Mantenha seu repositório atualizado com <code>git pull</code> regularmente</p>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Desenvolvido com <i class="fas fa-heart" style="color: #ff4d8d;"></i> por <strong>Juliana Bastos</strong></p>
+            <p>© 2023 - Todos os direitos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
