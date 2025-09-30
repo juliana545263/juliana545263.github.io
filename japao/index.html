@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌸 Expedição Japão - Uma Jornada Interdisciplinar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis e Reset */
+        :root {
+            --primary: #e74c3c;
+            --primary-dark: #c0392b;
+            --secondary: #2c3e50;
+            --accent: #e67e22;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #34495e;
+            --background: #fdf6f0;
+            --card-bg: #ffffff;
+            --shadow: 0 8px 30px rgba(0,0,0,0.08);
+            --gradient: linear-gradient(135deg, #e74c3c 0%, #e67e22 100%);
+            --japan-red: #bc002d;
+            --japan-light: #fff5f5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background-color: var(--background);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 200, 200, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(255, 220, 177, 0.1) 0%, transparent 20%);
+            overflow-x: hidden;
+        }
+        
+        /* Cabeçalho e Navegação */
+        header {
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 8px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(231, 76, 60, 0.08);
+        }
+        
+        nav a.active {
+            color: var(--primary);
+            background: rgba(231, 76, 60, 0.12);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            background: 
+                linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.4)),
+                url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 0 2rem;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffffff' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--gradient);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            box-shadow: none;
+            margin-left: 15px;
+        }
+        
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* Conteúdo Principal */
+        main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text);
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        
+        /* Cards de Disciplinas */
+        .disciplines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 5rem;
+        }
+        
+        .discipline-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .discipline-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            padding: 25px 25px 15px;
+            position: relative;
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: white;
+        }
+        
+        .geografia { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .historia { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .portugues { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .matematica { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .ciencias { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+        .artes { background: linear-gradient(135deg, #e91e63, #c2185b); }
+        .educacao-fisica { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .ingles { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .filosofia { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .economia { background: linear-gradient(135deg, #16a085, #1abc9c); }
+        .tecnologia { background: linear-gradient(135deg, #2c3e50, #34495e); }
+        
+        .card-header h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .card-body {
+            padding: 0 25px 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .card-body p {
+            color: var(--text);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .card-link i {
+            margin-left: 8px;
+            transition: transform 0.3s ease;
+        }
+        
+        .card-link:hover {
+            color: var(--primary-dark);
+        }
+        
+        .card-link:hover i {
+            transform: translateX(5px);
+        }
+        
+        /* Seções de Conteúdo Detalhado */
+        .content-section {
+            margin-bottom: 6rem;
+            scroll-margin-top: 100px;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .content-text {
+            padding-right: 20px;
+        }
+        
+        .content-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .content-text h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 3px;
+        }
+        
+        .content-text p {
+            margin-bottom: 1.5rem;
+            color: var(--text);
+        }
+        
+        .content-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .content-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .content-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .content-image:hover .image-caption {
+            opacity: 1;
+        }
+        
+        /* Elementos Especiais */
+        .highlight {
+            background: var(--japan-light);
+            border-left: 4px solid var(--japan-red);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        
+        .quote::before, .quote::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.2;
+            position: absolute;
+        }
+        
+        .quote::before {
+            top: 10px;
+            left: 20px;
+        }
+        
+        .quote::after {
+            bottom: -20px;
+            right: 20px;
+        }
+        
+        .data-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            margin: 25px 0;
+        }
+        
+        .data-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .data-card h4 i {
+            color: var(--primary);
+        }
+        
+        /* Rodapé */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-column p, .footer-column a {
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 1100px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .content-text {
+                padding-right: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .btn {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+                max-width: 250px;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+            
+            .disciplines-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        /* Animações */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        
+        /* Barra de progresso de rolagem */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: transparent;
+            z-index: 1001;
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: var(--gradient);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Barra de progresso -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Cabeçalho -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-mountain"></i>
+                </div>
+                <div class="logo-text">Japão Interdisciplinar</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#inicio" class="active">Início</a></li>
+                    <li><a href="#disciplinas">Disciplinas</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="hero-content fade-in">
+            <h1>Expedição Interdisciplinar<br>Pelos Caminhos do Japão</h1>
+            <p>Uma jornada educativa através da cultura, história, ciência e arte da Terra do Sol Nascente</p>
+            <div>
+                <a href="#disciplinas" class="btn">Explorar Disciplinas</a>
+                <a href="#sobre" class="btn btn-outline">Sobre o Projeto</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Conteúdo Principal -->
+    <main>
+        <!-- Disciplinas -->
+        <section id="disciplinas">
+            <div class="section-title">
+                <h2>Disciplinas Exploradas</h2>
+                <p>Uma visão multifacetada do Japão através de diferentes áreas do conhecimento</p>
+            </div>
+            
+            <div class="disciplines-grid">
+                <!-- Geografia -->
+                <div class="discipline-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon geografia">
+                            <i class="fas fa-globe-asia"></i>
+                        </div>
+                        <h3>Geografia</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Explore a localização, clima, relevo e características físicas do arquipélago japonês, compreendendo como a geografia moldou sua cultura.</p>
+                        <a href="#geografia" class="card-link">Ver mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- História -->
+                <div class="discipline-card fade-in delay-1">
+                    <div class="card-header">
+                        <div class="card-icon historia">
+                            <i class="fas fa-landmark"></i>
+                        </div>
+                        <h3>História</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Descubra os eventos históricos que moldaram o Japão, desde os tempos antigos até a potência moderna que conhecemos hoje.</p>
+                        <a href="#historia" class="card-link">Ver mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Português -->
+                <div class="discipline-card fade-in delay-2">
+                    <div class="card-header">
+                        <div class="card-icon portugues">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <h3>Português</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Leia textos descritivos e reportagens sobre o Japão, explorando a riqueza da língua portuguesa na descrição de outras culturas.</p>
+                        <a href="#portugues" class="card-link">Ver mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Matemática -->
+                <div class="discipline-card fade-in delay-3">
+                    <div class="card-header">
+                        <div class="card-icon matematica">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Matemática</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Analise gráficos, dados populacionais e econômicos do Japão, aplicando conceitos matemáticos para entender sua sociedade.</p>
+                        <a href="#matematica" class="card-link">Ver mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Ciências -->
+                <div class="discipline-card fade-in">
+                    <div class="card-header">
+                        <div class="card-icon ciencias">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3>Ciências</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Investigue os ecossistemas, a biodiversidade e os fenômenos naturais que caracterizam o território japonês.</p>
+                        <a href="#ciencias" class="card-link">Ver mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Artes -->
+                <div class="discipline-card fade-in delay-1">
+                    <div class="card-header">
+                        <div class="card-icon artes">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Artes</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Conheça as expressões culturais, arquitetura, música e danças tradicionais que fazem do Japão um centro artístico único.</p>
+                        <a href="#artes" class="card-link">Ver mais <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Conteúdo Detalhado - Geografia -->
+        <section id="geografia" class="content-section">
+            <div class="section-title">
+                <h2>Geografia do Japão</h2>
+                <p>Conhecendo o arquipélago e suas características físicas</p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-text">
+                    <h3>Localização e Aspectos Físicos</h3>
+                    <p>O Japão está situado no nordeste da Ásia, entre o Mar do Japão a oeste e o Oceano Pacífico a leste. O país se estende por cerca de 3.000 km de norte a sul, resultando em uma grande diversidade climática.</p>
+                    <p>O território japonês é extremamente montanhoso, com aproximadamente 73% coberto por montanhas. A montanha mais alta é o Monte Fuji, um vulcão ativo com 3.776 metros de altitude.</p>
+                    <div class="highlight">
+                        <p>Devido à sua localização no Círculo de Fogo do Pacífico, o Japão é altamente sísmico, registrando cerca de 1.500 terremotos por ano, a maioria de baixa intensidade.</p>
+                    </div>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Mapa do Japão">
+                    <div class="image-caption">Mapa do arquipélago japonês</div>
+                </div>
+            </div>
+            
+            <div class="data-card">
+                <h4><i class="fas fa-info-circle"></i> Dados Geográficos</h4>
+                <p><strong>Área total:</strong> 377.975 km²</p>
+                <p><strong>População:</strong> Aproximadamente 125 milhões de habitantes</p>
+                <p><strong>Capital:</strong> Tóquio</p>
+                <p><strong>Maior montanha:</strong> Monte Fuji (3.776 m)</p>
+                <p><strong>Clima:</strong> Variado (subártico ao norte, subtropical ao sul)</p>
+            </div>
+        </section>
+        
+        <!-- Citação Inspiradora -->
+        <div class="quote">
+            <p>"O Japão é um país de contrastes fascinantes, onde tradições milenares convivem harmoniosamente com as mais avançadas inovações tecnológicas."</p>
+        </div>
+        
+        <!-- Conteúdo Detalhado - História -->
+        <section id="historia" class="content-section">
+            <div class="section-title">
+                <h2>História do Japão</h2>
+                <p>Uma jornada através dos séculos que moldaram a nação</p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1545569341-9eb8b30979d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Templo japonês">
+                    <div class="image-caption">Templo Kinkaku-ji em Quioto</div>
+                </div>
+                <div class="content-text">
+                    <h3>Períodos Históricos</h3>
+                    <p>A história do Japão pode ser dividida em períodos distintos, cada um contribuindo para a formação da cultura e sociedade japonesa moderna.</p>
+                    <p>Desde os primeiros habitantes do período Jomon até a rápida modernização da era Meiji, o Japão passou por transformações profundas que o levaram a se tornar uma das maiores potências mundiais.</p>
+                    <div class="highlight">
+                        <p>O período Edo (1603-1868) foi marcado pelo isolamento nacional, que permitiu o desenvolvimento de uma cultura única e distinta, preservada até os dias atuais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Conteúdo Detalhado - Português -->
+        <section id="portugues" class="content-section">
+            <div class="section-title">
+                <h2>Português: Texto Descritivo</h2>
+                <p>A beleza da língua portuguesa descrevendo a cultura japonesa</p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-text">
+                    <h3>O Ritmo das Quatro Estações</h3>
+                    <p>No Japão, as estações do ano não são apenas mudanças climáticas, mas verdadeiras celebrações que permeiam a cultura, a arte e o cotidiano do povo. A primavera chega com o desabrochar delicado das cerejeiras, os sakura, que transformam parques e montanhas em um espetáculo de cor e leveza.</p>
+                    <p>O verão traz consigo o calor úmido e os festivais vibrantes, os matsuri, onde ruas se enchem de barracas de comida, danças tradicionais e fogos de artifício que iluminam o céu noturno.</p>
+                    <p>O outono pinta as folhas de vermelho, laranja e amarelo no kōyō, um espetáculo tão apreciado quanto a florada da primavera. As montanhas tornam-se paletas de cores quentes, convidando a passeios contemplativos.</p>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1528164344705-47542687000d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Cerejeiras no Japão">
+                    <div class="image-caption">Cerejeiras em flor - símbolo da primavera japonesa</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Sobre o Projeto -->
+        <section id="sobre" class="content-section">
+            <div class="section-title">
+                <h2>Sobre o Projeto</h2>
+                <p>Conheça os objetivos e a proposta desta expedição interdisciplinar</p>
+            </div>
+            
+            <div class="content-grid">
+                <div class="content-text">
+                    <h3>Expedição Interdisciplinar</h3>
+                    <p>Este projeto foi desenvolvido como parte da unidade curricular "PUBLICAR APLICAÇÕES WEB", com o objetivo de integrar conhecimentos de diferentes áreas do ensino em um único tema: o Japão.</p>
+                    <p>Através desta abordagem interdisciplinar, buscamos demonstrar como diferentes campos do conhecimento podem se conectar para proporcionar uma visão mais completa e rica sobre um assunto.</p>
+                    <p>O site foi desenvolvido utilizando HTML, CSS e JavaScript, e publicado através do GitHub Pages, seguindo as melhores práticas de desenvolvimento web.</p>
+                    <a href="#" class="btn">Ver Repositório no GitHub</a>
+                </div>
+                <div class="content-image">
+                    <img src="https://images.unsplash.com/photo-1576675466969-38eeae4b41f6?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Macacos japoneses em onsens">
+                    <div class="image-caption">Macacos japoneses se aquecendo em fontes termais no inverno</div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>Expedição Japão</h3>
+                <p>Um projeto interdisciplinar que explora diferentes aspectos do Japão através de diversas áreas do conhecimento.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Disciplinas</h3>
+                <a href="#geografia">Geografia</a>
+                <a href="#historia">História</a>
+                <a href="#portugues">Português</a>
+                <a href="#matematica">Matemática</a>
+                <a href="#ciencias">Ciências</a>
+                <a href="#artes">Artes</a>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Recursos</h3>
+                <a href="#">Bibliografia</a>
+                <a href="#">Links Úteis</a>
+                <a href="#">Galeria de Imagens</a>
+                <a href="#">Vídeos</a>
+                <a href="#">Mapas Interativos</a>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Informações</h3>
+                <p><i class="fas fa-university"></i> Instituição de Ensino</p>
+                <p><i class="fas fa-user-graduate"></i> Nome do Aluno</p>
+                <p><i class="fas fa-book"></i> PUBLICAR APLICAÇÕES WEB</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Expedição Interdisciplinar - Japão. Todos os direitos reservados.</p>
+            <p>Desenvolvido para a unidade curricular PUBLICAR APLICAÇÕES WEB</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Barra de progresso de rolagem
+        window.onscroll = function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+        };
+        
+        // Ativar links de navegação conforme a rolagem
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+        
+        // Animação de entrada para elementos
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.discipline-card, .content-grid').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
