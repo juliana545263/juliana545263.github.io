@@ -1,30 +1,22 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Juliana Bastos</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>Revisão - Publicar Aplicações Web</title>
     <style>
         /* Reset e estilos gerais */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
         }
         
         body {
-            background-color: #fff5f7;
-            color: #555;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
-            overflow-x: hidden;
-        }
-        
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: all 0.3s ease;
+            color: #5a3d5c;
+            background-color: #fff5f7;
         }
         
         .container {
@@ -33,637 +25,706 @@
             padding: 0 20px;
         }
         
-        .section-padding {
-            padding: 100px 0;
-        }
-        
-        /* Header e navegação */
+        /* Cabeçalho */
         header {
-            background: rgba(255, 245, 247, 0.95);
-            color: #d63384;
-            padding: 20px 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 15px rgba(214, 51, 132, 0.1);
-            backdrop-filter: blur(10px);
-        }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 32px;
-            font-weight: 700;
-            letter-spacing: 1px;
             background: linear-gradient(135deg, #d63384, #e83e8c);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(214, 51, 132, 0.3);
         }
         
-        .nav-links {
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* Navegação */
+        nav {
+            background: linear-gradient(to right, #d63384, #c02669);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
             display: flex;
+            justify-content: center;
             list-style: none;
         }
         
-        .nav-links li {
-            margin-left: 30px;
+        nav li {
+            margin: 0;
         }
         
-        .nav-links a {
-            font-weight: 500;
-            padding: 8px 15px;
-            border-radius: 30px;
-            position: relative;
-        }
-        
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: 0;
-            left: 50%;
-            background-color: #d63384;
-            transition: all 0.3s ease;
-            transform: translateX(-50%);
-        }
-        
-        .nav-links a:hover::after {
-            width: 80%;
-        }
-        
-        .nav-links a.active {
-            background-color: rgba(214, 51, 132, 0.1);
-        }
-        
-        .menu-toggle {
-            display: none;
-            font-size: 24px;
-            cursor: pointer;
-        }
-        
-        /* Seção Hero */
-        .hero {
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            background: linear-gradient(135deg, rgba(255, 240, 245, 0.9) 0%, rgba(255, 228, 230, 0.9) 100%), 
-                        url('https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
-            color: #d63384;
-            margin-top: 0;
-            position: relative;
-        }
-        
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at center, transparent 0%, rgba(255, 245, 247, 0.7) 100%);
-        }
-        
-        .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            padding: 0 20px;
-        }
-        
-        .hero-content h1 {
-            font-size: 60px;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
-            background: linear-gradient(135deg, #d63384, #e83e8c);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        
-        .hero-content p {
-            font-size: 22px;
-            margin-bottom: 30px;
-            color: #777;
-        }
-        
-        .age-badge {
-            display: inline-block;
-            background: linear-gradient(135deg, #d63384, #e83e8c);
-            color: white;
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-size: 18px;
-            margin-bottom: 20px;
-            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
-        }
-        
-        .btn {
-            display: inline-block;
-            background: linear-gradient(135deg, #d63384, #e83e8c);
-            color: white;
-            padding: 14px 35px;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 16px;
-            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
-        }
-        
-        .btn:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(214, 51, 132, 0.4);
-        }
-        
-        /* Seção Sobre */
-        .sobre {
-            background-color: white;
-        }
-        
-        .section-title {
-            text-align: center;
-            font-size: 42px;
-            margin-bottom: 60px;
-            color: #d63384;
-            position: relative;
-        }
-        
-        .section-title::after {
-            content: '';
+        nav a {
             display: block;
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(to right, #d63384, #e83e8c);
-            margin: 15px auto;
-            border-radius: 2px;
-        }
-        
-        .sobre-content {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-        
-        .sobre-text {
-            flex: 1;
-        }
-        
-        .sobre-text h3 {
-            font-size: 28px;
-            margin-bottom: 20px;
-            color: #d63384;
-        }
-        
-        .sobre-text p {
-            margin-bottom: 20px;
-            font-size: 16px;
-            color: #777;
-        }
-        
-        .birthday-info {
-            background: linear-gradient(135deg, #fff0f5, #ffe4e6);
-            padding: 20px;
-            border-radius: 15px;
-            margin-top: 30px;
-            border-left: 5px solid #d63384;
-        }
-        
-        .birthday-info h4 {
-            color: #d63384;
-            margin-bottom: 10px;
-            font-size: 20px;
-        }
-        
-        .personal-details {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 30px;
-        }
-        
-        .detail-card {
-            background: linear-gradient(135deg, #fff0f5, #ffe4e6);
-            padding: 25px;
-            border-radius: 15px;
-            width: 100%;
-            text-align: center;
-            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.1);
-            transition: transform 0.3s ease;
-        }
-        
-        .detail-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .detail-card i {
-            font-size: 40px;
-            color: #d63384;
-            margin-bottom: 15px;
-        }
-        
-        .detail-card h4 {
-            color: #d63384;
-            margin-bottom: 10px;
-            font-size: 20px;
-        }
-        
-        /* Seção Gostos */
-        .gostos {
-            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e6 100%);
-        }
-        
-        .gostos-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
-        }
-        
-        .gosto-item {
-            background-color: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 10px 20px rgba(214, 51, 132, 0.1);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            position: relative;
-        }
-        
-        .gosto-item::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(to right, #d63384, #e83e8c);
-        }
-        
-        .gosto-item:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(214, 51, 132, 0.2);
-        }
-        
-        .gosto-img {
-            height: 220px;
-            overflow: hidden;
-        }
-        
-        .gosto-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-        
-        .gosto-item:hover .gosto-img img {
-            transform: scale(1.1);
-        }
-        
-        .gosto-info {
-            padding: 25px;
-        }
-        
-        .gosto-info h3 {
-            font-size: 22px;
-            margin-bottom: 10px;
-            color: #d63384;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .gosto-info p {
-            color: #777;
-            font-size: 15px;
-        }
-        
-        /* Footer */
-        footer {
-            background: linear-gradient(135deg, #d63384 0%, #e83e8c 100%);
             color: white;
-            padding: 70px 0 20px;
-            text-align: center;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s;
         }
         
-        .footer-content {
-            margin-bottom: 40px;
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
         }
         
-        .footer-content h3 {
-            font-size: 28px;
-            margin-bottom: 20px;
+        /* Seções */
+        section {
+            padding: 4rem 0;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.1);
         }
         
-        .footer-content p {
-            font-size: 18px;
+        section:nth-child(even) {
+            background: linear-gradient(135deg, #fff, #ffeef5);
+        }
+        
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #c02669;
+            border-bottom: 3px solid #e83e8c;
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        
+        section p {
+            margin-bottom: 1rem;
+        }
+        
+        /* Cards de tópicos */
+        .topic-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: linear-gradient(145deg, #fff, #fff5f9);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.1);
+            transition: all 0.3s;
+            border: 1px solid #ffe4ec;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 20px rgba(214, 51, 132, 0.15);
+            background: linear-gradient(145deg, #fff, #ffeef5);
+        }
+        
+        .card h3 {
+            color: #c02669;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .card p {
+            margin-bottom: 1rem;
+        }
+        
+        .card ul {
+            padding-left: 1.5rem;
+        }
+        
+        .card li {
+            margin-bottom: 0.5rem;
+            color: #7c3a5c;
+        }
+        
+        /* Terminal */
+        .terminal {
+            background: linear-gradient(135deg, #8b2c5f, #a83279);
+            color: #ffeef5;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            box-shadow: 0 5px 15px rgba(139, 44, 95, 0.3);
+        }
+        
+        .terminal .prompt {
+            color: #ffb6d5;
+        }
+        
+        .terminal .command {
+            color: #ffd1e6;
+        }
+        
+        .terminal .comment {
+            color: #ffa8ce;
+        }
+        
+        /* Formulário de contato */
+        .contact-form {
             max-width: 600px;
             margin: 0 auto;
         }
         
-        .footer-bottom {
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 14px;
+        .form-group {
+            margin-bottom: 1.5rem;
         }
         
-        /* Botão de voltar ao topo */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background: linear-gradient(135deg, #d63384, #e83e8c);
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #c02669;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ffe4ec;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: #fff9fb;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #e83e8c;
+            background-color: #fff;
+        }
+        
+        button {
+            background: linear-gradient(to right, #e83e8c, #d63384);
             color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.3);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
             cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 999;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 10px rgba(214, 51, 132, 0.3);
         }
         
-        .back-to-top.active {
-            opacity: 1;
-            visibility: visible;
+        button:hover {
+            background: linear-gradient(to right, #d63384, #c02669);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(214, 51, 132, 0.4);
+        }
+        
+        /* Rodapé */
+        footer {
+            background: linear-gradient(135deg, #c02669, #a83279);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        /* Cores específicas para elementos de código */
+        code {
+            background-color: #fff0f5;
+            color: #c02669;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Estilo para listas ordenadas */
+        ol {
+            padding-left: 1.5rem;
+        }
+        
+        ol li {
+            margin-bottom: 0.5rem;
+            color: #7c3a5c;
         }
         
         /* Responsividade */
-        @media (max-width: 992px) {
-            .sobre-content {
-                flex-direction: column;
-            }
-        }
-        
         @media (max-width: 768px) {
-            .menu-toggle {
-                display: block;
-            }
-            
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
-                background: rgba(255, 245, 247, 0.98);
+            nav ul {
                 flex-direction: column;
-                align-items: center;
-                justify-content: flex-start;
-                padding-top: 50px;
-                transition: all 0.5s ease;
             }
             
-            .nav-links.active {
-                left: 0;
-            }
-            
-            .nav-links li {
-                margin: 15px 0;
-            }
-            
-            .hero-content h1 {
-                font-size: 42px;
-            }
-            
-            .gostos-grid {
+            .topic-cards {
                 grid-template-columns: 1fr;
             }
-        }
-        
-        @media (max-width: 576px) {
-            .hero-content h1 {
-                font-size: 36px;
-            }
             
-            .hero-content p {
-                font-size: 18px;
-            }
-            
-            .section-title {
-                font-size: 36px;
+            header h1 {
+                font-size: 2rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Botão de voltar ao topo -->
-    <div class="back-to-top">
-        <i class="fas fa-chevron-up"></i>
-    </div>
-
-    <!-- Header -->
+    <!-- Cabeçalho -->
     <header>
         <div class="container">
-            <nav>
-                <div class="logo">Juliana Bastos</div>
-                <div class="menu-toggle">
-                    <i class="fas fa-bars"></i>
-                </div>
-                <ul class="nav-links">
-                    <li><a href="#inicio" class="active">Início</a></li>
-                    <li><a href="#sobre">Sobre</a></li>
-                    <li><a href="#gostos">Gostos</a></li>
-                </ul>
-            </nav>
+            <h1>Revisão - Publicar Aplicações Web</h1>
+            <p>Consolidação dos conceitos abordados na UC</p>
         </div>
     </header>
-
-    <!-- Seção Hero -->
-    <section id="inicio" class="hero">
-        <div class="hero-content">
-            <div class="age-badge">16 anos • 1º ano do Ensino Médio</div>
-            <h1>Juliana Bastos</h1>
-            <p>Adolescente cheia de energia, sonhos e paixão por inglês!</p>
-            <a href="#gostos" class="btn">Conheça meus gostos</a>
-        </div>
-    </section>
-
-    <!-- Seção Sobre -->
-    <section id="sobre" class="sobre section-padding">
+    
+    <!-- Navegação -->
+    <nav>
         <div class="container">
-            <h2 class="section-title">Sobre Mim</h2>
-            <div class="sobre-content">
-                <div class="sobre-text">
-                    <h3>Oi, eu sou a Juliana!</h3>
-                    <p>Tenho 16 anos e estou no 1º ano do ensino médio. Estou descobrindo muitas coisas novas nessa fase da minha vida e adoro aprender!</p>
-                    <p>Minha maior paixão é o inglês. Adoro estudar o idioma, ouvir músicas em inglês e praticar sempre que posso. É incrível como um idioma pode abrir portas para conhecer culturas diferentes.</p>
-                    <p>Fora da escola, gosto de passar tempo com meus amigos, explorar novos hobbies e aproveitar cada momento!</p>
-                    
-                    <div class="birthday-info">
-                        <h4><i class="fas fa-birthday-cake"></i> Meu Aniversário</h4>
-                        <p>Comemoro meu aniversário no dia <strong>27 de abril</strong>. É uma data especial cheia de alegria e comemoração com familiares e amigos!</p>
-                    </div>
+            <ul>
+                <li><a href="#git">Git</a></li>
+                <li><a href="#linux">Comandos Linux</a></li>
+                <li><a href="#github-pages">GitHub Pages</a></li>
+                <li><a href="#vercel">Vercel</a></li>
+                <li><a href="#netlify">Netlify</a></li>
+                <li><a href="#https">HTTPS</a></li>
+                <li><a href="#dns">DNS</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Conteúdo Principal -->
+    <main class="container">
+        <!-- Seção Git -->
+        <section id="git" class="fade-in">
+            <h2>Git - Controle de Versão</h2>
+            <p>O Git é um sistema de controle de versão distribuído que permite rastrear mudanças no código-fonte durante o desenvolvimento de software.</p>
+            
+            <div class="topic-cards">
+                <div class="card">
+                    <h3>Comandos Básicos</h3>
+                    <ul>
+                        <li><code>git init</code> - Inicializa um repositório</li>
+                        <li><code>git add .</code> - Adiciona arquivos ao staging</li>
+                        <li><code>git commit -m "mensagem"</code> - Cria um commit</li>
+                        <li><code>git status</code> - Verifica o status dos arquivos</li>
+                    </ul>
                 </div>
-                <div class="personal-details">
-                    <div class="detail-card">
-                        <i class="fas fa-heart"></i>
-                        <h4>Minha Personalidade</h4>
-                        <p>Sou uma pessoa alegre, curiosa e dedicada. Adoro aprender coisas novas e me desafiar!</p>
-                    </div>
-                    <div class="detail-card">
-                        <i class="fas fa-graduation-cap"></i>
-                        <h4>Minha Vida Escolar</h4>
-                        <p>Estou no 1º ano do ensino médio e minha matéria favorita é inglês!</p>
-                    </div>
-                    <div class="detail-card">
-                        <i class="fas fa-language"></i>
-                        <h4>Meu Sonho</h4>
-                        <p>Quero me tornar fluente em inglês e quem sabe um dia morar em outro país!</p>
-                    </div>
+                
+                <div class="card">
+                    <h3>Comandos de Repositório Remoto</h3>
+                    <ul>
+                        <li><code>git remote add origin URL</code> - Adiciona repositório remoto</li>
+                        <li><code>git push -u origin main</code> - Envia commits para o remoto</li>
+                        <li><code>git pull</code> - Atualiza repositório local</li>
+                        <li><code>git clone URL</code> - Clona um repositório</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Branches</h3>
+                    <ul>
+                        <li><code>git branch</code> - Lista branches</li>
+                        <li><code>git checkout -b nova-branch</code> - Cria e muda para nova branch</li>
+                        <li><code>git merge branch</code> - Mescla branches</li>
+                        <li><code>git branch -d branch</code> - Deleta uma branch</li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Seção Gostos -->
-    <section id="gostos" class="gostos section-padding">
-        <div class="container">
-            <h2 class="section-title">Meus Gostos</h2>
-            <div class="gostos-grid">
-                <!-- Inglês -->
-                <div class="gosto-item">
-                    <div class="gosto-img">
-                        <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Inglês">
-                    </div>
-                    <div class="gosto-info">
-                        <h3><i class="fas fa-language"></i> Inglês</h3>
-                        <p>O inglês é minha grande paixão! Adoro estudar o idioma, aprender novas palavras e expressões. Ouvir músicas em inglês é uma das minhas atividades favoritas - além de me divertir, ainda pratico o listening!</p>
-                    </div>
+        </section>
+        
+        <!-- Seção Comandos Linux -->
+        <section id="linux" class="fade-in">
+            <h2>Comandos Linux</h2>
+            <p>Comandos essenciais do terminal Linux para gerenciamento de arquivos e diretórios.</p>
+            
+            <div class="terminal">
+                <div><span class="prompt">user@server:~$</span> <span class="command">ls -la</span> <span class="comment"># Lista arquivos e diretórios</span></div>
+                <div><span class="prompt">user@server:~$</span> <span class="command">cd /caminho/para/diretorio</span> <span class="comment"># Navega entre diretórios</span></div>
+                <div><span class="prompt">user@server:~$</span> <span class="command">mkdir novo_diretorio</span> <span class="comment"># Cria um diretório</span></div>
+                <div><span class="prompt">user@server:~$</span> <span class="command">touch arquivo.txt</span> <span class="comment"># Cria um arquivo vazio</span></div>
+                <div><span class="prompt">user@server:~$</span> <span class="command">cp origem destino</span> <span class="comment"># Copia arquivos/diretórios</span></div>
+                <div><span class="prompt">user@server:~$</span> <span class="command">mv origem destino</span> <span class="comment"># Move/renomeia arquivos</span></div>
+                <div><span class="prompt">user@server:~$</span> <span class="command">rm arquivo</span> <span class="comment"># Remove arquivos</span></div>
+                <div><span class="prompt">user@server:~$</span> <span class="command">rm -r diretorio</span> <span class="comment"># Remove diretórios recursivamente</span></div>
+            </div>
+        </section>
+        
+        <!-- Seção GitHub Pages -->
+        <section id="github-pages" class="fade-in">
+            <h2>GitHub Pages - Publicação de Páginas Estáticas</h2>
+            <p>O GitHub Pages é um serviço de hospedagem que permite publicar sites estáticos diretamente de um repositório GitHub.</p>
+            
+            <div class="topic-cards">
+                <div class="card">
+                    <h3>Como Publicar</h3>
+                    <ol>
+                        <li>Criar um repositório no GitHub</li>
+                        <li>Adicionar arquivos HTML, CSS e JS</li>
+                        <li>Configurar a branch de publicação (gh-pages ou main)</li>
+                        <li>Acessar o site em: https://username.github.io/repository</li>
+                    </ol>
                 </div>
                 
-                <!-- Músicas -->
-                <div class="gosto-item">
-                    <div class="gosto-img">
-                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Músicas">
-                    </div>
-                    <div class="gosto-info">
-                        <h3><i class="fas fa-music"></i> Músicas</h3>
-                        <p>A música é minha companheira constante! Principalmente músicas em inglês, que me ajudam a praticar o idioma enquanto me divirto. Gosto de vários estilos, mas pop e indie são meus favoritos.</p>
-                    </div>
+                <div class="card">
+                    <h3>Vantagens</h3>
+                    <ul>
+                        <li>Grátis para repositórios públicos</li>
+                        <li>Integração direta com GitHub</li>
+                        <li>Suporte a domínios personalizados</li>
+                        <li>HTTPS automático</li>
+                    </ul>
                 </div>
                 
-                <!-- Jogos -->
-                <div class="gosto-item">
-                    <div class="gosto-img">
-                        <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Jogos">
-                    </div>
-                    <div class="gosto-info">
-                        <h3><i class="fas fa-gamepad"></i> Jogos</h3>
-                        <p>Adoro jogar videogames para relaxar e me divertir. Muitos jogos são em inglês, o que é ótimo para praticar! Gosto especialmente de jogos de aventura e quebra-cabeças.</p>
-                    </div>
-                </div>
-                
-                <!-- Viajar -->
-                <div class="gosto-item">
-                    <div class="gosto-img">
-                        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Viajar">
-                    </div>
-                    <div class="gosto-info">
-                        <h3><i class="fas fa-plane"></i> Viajar</h3>
-                        <p>Sonho em viajar para países de língua inglesa para praticar meu inglês e conhecer novas culturas. Imaginar que um dia vou conseguir me comunicar perfeitamente em inglês durante minhas viagens me motiva muito!</p>
-                    </div>
+                <div class="card">
+                    <h3>Limitações</h3>
+                    <ul>
+                        <li>Apenas sites estáticos (HTML, CSS, JS)</li>
+                        <li>Sem suporte a backend (PHP, Node.js, etc.)</li>
+                        <li>Limite de largura de banda</li>
+                        <li>Limite de 1GB de armazenamento</li>
+                    </ul>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
+        </section>
+        
+        <!-- Seção Vercel -->
+        <section id="vercel" class="fade-in">
+            <h2>Vercel - Plataforma de Deploy</h2>
+            <p>O Vercel é uma plataforma que facilita o deploy de aplicações web com foco em desempenho e experiência do desenvolvedor.</p>
+            
+            <div class="topic-cards">
+                <div class="card">
+                    <h3>Características</h3>
+                    <ul>
+                        <li>Deploys instantâneos</li>
+                        <li>Integração com Git</li>
+                        <li>Hospedagem global (Edge Network)</li>
+                        <li>SSL automático</li>
+                        <li>Domínios personalizados</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Como Publicar</h3>
+                    <ol>
+                        <li>Conectar conta GitHub/GitLab/Bitbucket</li>
+                        <li>Importar repositório</li>
+                        <li>Configurar projeto (se necessário)</li>
+                        <li>Deploy automático a cada push</li>
+                    </ol>
+                </div>
+                
+                <div class="card">
+                    <h3>Vantagens</h3>
+                    <ul>
+                        <li>Plano gratuito generoso</li>
+                        <li>Deploy preview para cada PR</li>
+                        <li>Otimizado para frameworks modernos</li>
+                        <li>Configuração mínima necessária</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção Netlify -->
+        <section id="netlify" class="fade-in">
+            <h2>Netlify - Plataforma de Aplicações Web</h2>
+            <p>O Netlify é uma plataforma all-in-one para automatizar projetos web modernos, oferecendo hospedagem, funções serverless e mais.</p>
+            
+            <div class="topic-cards">
+                <div class="card">
+                    <h3>Funcionalidades</h3>
+                    <ul>
+                        <li>Hospedagem de sites estáticos</li>
+                        <li>Funções serverless (Netlify Functions)</li>
+                        <li>Forms e Identity</li>
+                        <li>Deploys contínuos</li>
+                        <li>Domínios personalizados</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Como Publicar</h3>
+                    <ol>
+                        <li>Conectar conta Git</li>
+                        <li>Selecionar repositório</li>
+                        <li>Configurar comandos de build (se aplicável)</li>
+                        <li>Definir diretório de publicação</li>
+                    </ol>
+                </div>
+                
+                <div class="card">
+                    <h3>Vantagens</h3>
+                    <ul>
+                        <li>Plano gratuito robusto</li>
+                        <li>Funcionalidades serverless inclusas</li>
+                        <li>Forms sem necessidade de backend</li>
+                        <li>Integração com vários serviços</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção HTTPS -->
+        <section id="https" class="fade-in">
+            <h2>HTTPS - Protocolo Seguro</h2>
+            <p>HTTPS (HyperText Transfer Protocol Secure) é uma versão segura do HTTP que utiliza criptografia para proteger a comunicação entre cliente e servidor.</p>
+            
+            <div class="topic-cards">
+                <div class="card">
+                    <h3>Como Funciona</h3>
+                    <ul>
+                        <li>Utiliza SSL/TLS para criptografia</li>
+                        <li>Autentica o servidor</li>
+                        <li>Protege a integridade dos dados</li>
+                        <li>Garante confidencialidade</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Certificados SSL</h3>
+                    <ul>
+                        <li>DV (Domain Validation) - Validação de domínio</li>
+                        <li>OV (Organization Validation) - Validação de organização</li>
+                        <li>EV (Extended Validation) - Validação estendida</li>
+                        <li>Let's Encrypt - Certificados gratuitos</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Importância</h3>
+                    <ul>
+                        <li>Proteção de dados sensíveis</li>
+                        <li>Melhora no SEO</li>
+                        <li>Confiança do usuário</li>
+                        <li>Requisito para muitos recursos web</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção DNS -->
+        <section id="dns" class="fade-in">
+            <h2>DNS - Sistema de Nomes de Domínio</h2>
+            <p>O DNS (Domain Name System) é um sistema que traduz nomes de domínio em endereços IP, permitindo que os usuários acessem sites usando nomes amigáveis.</p>
+            
+            <div class="topic-cards">
+                <div class="card">
+                    <h3>Tipos de Registros</h3>
+                    <ul>
+                        <li><strong>A</strong> - Aponta para um endereço IPv4</li>
+                        <li><strong>AAAA</strong> - Aponta para um endereço IPv6</li>
+                        <li><strong>CNAME</strong> - Aponta para outro nome de domínio</li>
+                        <li><strong>MX</strong> - Define servidores de email</li>
+                        <li><strong>TXT</strong> - Texto arbitrário (verificações)</li>
+                    </ul>
+                </div>
+                
+                <div class="card">
+                    <h3>Como Configurar</h3>
+                    <ol>
+                        <li>Adquirir um domínio</li>
+                        <li>Acessar o painel do registrador</li>
+                        <li>Configurar nameservers ou registros DNS</li>
+                        <li>Adicionar registros A/CNAME para o serviço de hospedagem</li>
+                        <li>Aguardar a propagação (até 48h)</li>
+                    </ol>
+                </div>
+                
+                <div class="card">
+                    <h3>Serviços DNS Populares</h3>
+                    <ul>
+                        <li>Cloudflare</li>
+                        <li>Google DNS</li>
+                        <li>AWS Route 53</li>
+                        <li>Namecheap</li>
+                        <li>GoDaddy</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Demonstração Interativa -->
+        <section id="demo" class="fade-in">
+            <h2>Demonstração Interativa</h2>
+            <p>Esta seção demonstra conceitos de JavaScript aplicados na revisão.</p>
+            
+            <div class="topic-cards">
+                <div class="card">
+                    <h3>Contador de Visitas</h3>
+                    <p>Esta página foi visitada <span id="visit-count">0</span> vezes.</p>
+                    <button onclick="resetCounter()">Resetar Contador</button>
+                </div>
+                
+                <div class="card">
+                    <h3>Calculadora de TTL DNS</h3>
+                    <p>TTL (Time To Live) determina por quanto tempo os registros DNS são cacheados.</p>
+                    <div class="form-group">
+                        <label for="ttl-value">TTL (em segundos):</label>
+                        <input type="number" id="ttl-value" value="3600" min="60">
+                    </div>
+                    <button onclick="calculateTTL()">Calcular Tempo de Cache</button>
+                    <p id="ttl-result"></p>
+                </div>
+                
+                <div class="card">
+                    <h3>Verificador de Protocolo</h3>
+                    <p>Esta página está sendo carregada usando: <span id="protocol">HTTP/HTTPS</span></p>
+                    <p>Status da conexão: <span id="connection-status">Verificando...</span></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Seção de Contato -->
+        <section id="contact" class="fade-in">
+            <h2>Entre em Contato</h2>
+            <p>Tem dúvidas sobre os tópicos revisados? Envie uma mensagem!</p>
+            
+            <form class="contact-form" onsubmit="return handleSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Nome:</label>
+                    <input type="text" id="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="topic">Tópico de Interesse:</label>
+                    <select id="topic" required>
+                        <option value="">Selecione um tópico</option>
+                        <option value="git">Git</option>
+                        <option value="linux">Comandos Linux</option>
+                        <option value="github-pages">GitHub Pages</option>
+                        <option value="vercel">Vercel</option>
+                        <option value="netlify">Netlify</option>
+                        <option value="https">HTTPS</option>
+                        <option value="dns">DNS</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Mensagem:</label>
+                    <textarea id="message" rows="5" required></textarea>
+                </div>
+                
+                <button type="submit">Enviar Mensagem</button>
+            </form>
+        </section>
+    </main>
+    
+    <!-- Rodapé -->
     <footer>
         <div class="container">
-            <div class="footer-content">
-                <h3>Juliana Bastos</h3>
-                <p>Uma adolescente do 1º ano do ensino médio, cheia de sonhos e com uma paixão especial pelo inglês!</p>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2023 Juliana Bastos. Todos os direitos reservados.</p>
-            </div>
+            <p>&copy; 2023 Revisão - Publicar Aplicações Web. Todos os direitos reservados.</p>
+            <p>Site desenvolvido como parte da atividade de revisão da UC.</p>
         </div>
     </footer>
-
+    
     <script>
-        // Menu mobile toggle
-        document.querySelector('.menu-toggle').addEventListener('click', function() {
-            document.querySelector('.nav-links').classList.toggle('active');
-        });
+        // Contador de visitas
+        if (localStorage.getItem('visitCount')) {
+            let count = parseInt(localStorage.getItem('visitCount'));
+            count++;
+            localStorage.setItem('visitCount', count);
+            document.getElementById('visit-count').textContent = count;
+        } else {
+            localStorage.setItem('visitCount', 1);
+            document.getElementById('visit-count').textContent = 1;
+        }
         
-        // Fechar menu ao clicar em um link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', function() {
-                document.querySelector('.nav-links').classList.remove('active');
-            });
-        });
+        // Função para resetar o contador
+        function resetCounter() {
+            localStorage.setItem('visitCount', 0);
+            document.getElementById('visit-count').textContent = 0;
+            alert('Contador resetado!');
+        }
         
-        // Suavizar rolagem ao clicar nos links do menu
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+        // Calculadora de TTL
+        function calculateTTL() {
+            const ttlValue = parseInt(document.getElementById('ttl-value').value);
+            if (isNaN(ttlValue) || ttlValue < 60) {
+                alert('Por favor, insira um valor válido (mínimo 60 segundos)');
+                return;
+            }
+            
+            const hours = Math.floor(ttlValue / 3600);
+            const minutes = Math.floor((ttlValue % 3600) / 60);
+            const seconds = ttlValue % 60;
+            
+            let result = `TTL de ${ttlValue} segundos equivale a: `;
+            
+            if (hours > 0) result += `${hours} hora(s) `;
+            if (minutes > 0) result += `${minutes} minuto(s) `;
+            if (seconds > 0 || (hours === 0 && minutes === 0)) result += `${seconds} segundo(s)`;
+            
+            document.getElementById('ttl-result').textContent = result;
+        }
+        
+        // Verificador de protocolo
+        document.getElementById('protocol').textContent = window.location.protocol;
+        
+        if (window.location.protocol === 'https:') {
+            document.getElementById('connection-status').textContent = 'Conexão segura (HTTPS)';
+            document.getElementById('connection-status').style.color = '#c02669';
+        } else {
+            document.getElementById('connection-status').textContent = 'Conexão não segura (HTTP)';
+            document.getElementById('connection-status').style.color = '#e83e8c';
+        }
+        
+        // Manipulador do formulário
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const topic = document.getElementById('topic').value;
+            
+            alert(`Obrigado, ${name}! Sua mensagem sobre ${topic} foi recebida. (Esta é uma demonstração - os dados não foram enviados)`);
+            
+            // Reset do formulário
+            event.target.reset();
+            
+            return false;
+        }
+        
+        // Navegação suave
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 
                 const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
                 const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 70,
-                        behavior: 'smooth'
-                    });
-                }
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
             });
         });
         
-        // Adicionar classe ativa ao item do menu conforme a rolagem
-        window.addEventListener('scroll', function() {
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('.nav-links a');
-            const backToTop = document.querySelector('.back-to-top');
-            
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if(pageYOffset >= (sectionTop - 100)) {
-                    current = section.getAttribute('id');
-                }
-            });
-            
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if(link.getAttribute('href').substring(1) === current) {
-                    link.classList.add('active');
-                }
-            });
-            
-            // Mostrar/ocultar botão de voltar ao topo
-            if (window.pageYOffset > 300) {
-                backToTop.classList.add('active');
-            } else {
-                backToTop.classList.remove('active');
-            }
-        });
+        // Animação de entrada das seções
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
         
-        // Botão de voltar ao topo
-        document.querySelector('.back-to-top').addEventListener('click', function() {
-            window.scrollTo({
-                top: 0,
-                behavior: 'smooth'
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
             });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
         });
     </script>
 </body>
